@@ -12,6 +12,8 @@ export async function getDebtCashflowSummary(userId: string): Promise<{
   const rows = await db
     .select({
       net: sql<string>`COALESCE(SUM(CASE WHEN ${debtEntries.kind} IN ('LENT', 'REPAYMENT_PAID') THEN ${debtEntries.amount} ELSE -${debtEntries.amount} END), 0)`,
+      // Las deudas adquiridas (BORROWED) aumentan "Por pagar" sin inflar el dinero disponible en caja.
+      cashDelta: sql<string>`COALESCE(SUM(CASE WHEN ${debtEntries.kind} = 'REPAYMENT_RECEIVED' THEN ${debtEntries.amount} WHEN ${debtEntries.kind} IN ('LENT', 'REPAYMENT_PAID') THEN -${debtEntries.amount} ELSE 0 END), 0)`,
     })
     .from(debtEntries)
     .where(eq(debtEntries.userId, userId))
@@ -19,17 +21,17 @@ export async function getDebtCashflowSummary(userId: string): Promise<{
 
   let pendingReceivable = 0;
   let pendingPayable = 0;
-  let totalNet = 0;
+  let cashImpact = 0;
 
   for (const r of rows) {
     const net = Number(r.net ?? 0);
-    totalNet += net;
+    cashImpact += Number(r.cashDelta ?? 0);
     if (net > 0) pendingReceivable += net;
     else if (net < 0) pendingPayable += Math.abs(net);
   }
 
   return {
-    cashImpact: Number((-totalNet).toFixed(2)),
+    cashImpact: Number(cashImpact.toFixed(2)),
     pendingReceivable: Number(pendingReceivable.toFixed(2)),
     pendingPayable: Number(pendingPayable.toFixed(2)),
   };
