@@ -12,6 +12,7 @@ import { logoutAction } from "@/modules/auth/handlers/auth-actions";
 import { updatePreferencesAction } from "../handlers/settings-actions";
 import type { SupportedCurrency, SupportedTheme, UserSettingsData } from "../types";
 import { PushSettingsCard } from "@/modules/notifications";
+import { InstallSettingsCard } from "@/modules/pwa";
 import { ChangePinModal } from "./change-pin-modal";
 import { EditProfileModal } from "./edit-profile-modal";
 import { PreferencesCard } from "./preferences-card";
@@ -22,10 +23,11 @@ interface SettingsViewProps {
   rates?: { USD: number; EUR: number };
   labels: Dictionary["settings"];
   notifLabels?: Dictionary["notifications"];
+  pwaLabels?: Dictionary["pwa"];
   savingText: string;
 }
 
-export function SettingsView({ user, rates, labels, notifLabels, savingText }: SettingsViewProps) {
+export function SettingsView({ user, rates, labels, notifLabels, pwaLabels, savingText }: SettingsViewProps) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const [editProfileOpen, setEditProfileOpen] = useState(false);
@@ -84,6 +86,7 @@ export function SettingsView({ user, rates, labels, notifLabels, savingText }: S
       />
 
       {notifLabels && <PushSettingsCard labels={notifLabels} onToast={setToastMsg} />}
+      {pwaLabels && <InstallSettingsCard labels={pwaLabels} onToast={setToastMsg} />}
 
       <Card>
         <h3 className={styles.sectionTitle}>{labels.securityTitle}</h3>

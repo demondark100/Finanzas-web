@@ -230,5 +230,26 @@
     "changeBtn": "Cambiar",
     "lockBtn": "Bloquear",
     "logout": "Cerrar Sesión"
+  },
+  "pwa": {
+    "bannerTitle": "Instala Finanzas como app",
+    "bannerDesc": "Ábrela directo desde tu pantalla de inicio, más rápido y sin barra del navegador.",
+    "iosHintDesc": "En Safari: toca Compartir ↑ y luego «Agregar a pantalla de inicio».",
+    "installBtn": "Instalar app",
+    "installingBtn": "Instalando...",
+    "laterBtn": "Ahora no",
+    "dismissBtn": "Cerrar aviso de instalación",
+    "iosGotItBtn": "Entendido",
+    "installedToast": "¡App instalada en tu dispositivo!",
+    "settingsTitle": "Aplicación en este dispositivo",
+    "settingsInstalledTitle": "App instalada",
+    "settingsInstalledDesc": "Ya estás usando Finanzas-web como aplicación independiente.",
+    "settingsReadyTitle": "Instalar como aplicación",
+    "settingsReadyDesc": "Agrégala a tu pantalla de inicio para abrirla con un toque.",
+    "settingsIosTitle": "Instalar en iPhone / iPad",
+    "settingsManualTitle": "Instalación desde el navegador",
+    "settingsManualDesc": "Abre el menú de tu navegador y elige «Instalar aplicación» o «Agregar a pantalla de inicio» (requiere HTTPS fuera de localhost).",
+    "settingsUnsupportedTitle": "Navegador sin instalación directa",
+    "settingsUnsupportedDesc": "Este navegador de escritorio no permite instalar apps web; prueba desde Chrome o Edge."
   }
 }

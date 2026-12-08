@@ -44,6 +44,7 @@ export default async function AjustesPage() {
         rates={rates}
         labels={dict.settings}
         notifLabels={dict.notifications}
+        pwaLabels={dict.pwa}
         savingText={dict.home.saving}
       />
     </main>

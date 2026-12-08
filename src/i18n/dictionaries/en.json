@@ -230,5 +230,26 @@
     "changeBtn": "Change",
     "lockBtn": "Lock",
     "logout": "Log Out"
+  },
+  "pwa": {
+    "bannerTitle": "Install Finanzas as an app",
+    "bannerDesc": "Launch straight from your home screen, faster and without browser clutter.",
+    "iosHintDesc": "In Safari: tap Share ↑ and then «Add to Home Screen».",
+    "installBtn": "Install app",
+    "installingBtn": "Installing...",
+    "laterBtn": "Not now",
+    "dismissBtn": "Dismiss install prompt",
+    "iosGotItBtn": "Got it",
+    "installedToast": "App installed on your device!",
+    "settingsTitle": "App on this device",
+    "settingsInstalledTitle": "App installed",
+    "settingsInstalledDesc": "You are already running Finanzas-web as a standalone app.",
+    "settingsReadyTitle": "Install as an app",
+    "settingsReadyDesc": "Add it to your home screen for one-tap access.",
+    "settingsIosTitle": "Install on iPhone / iPad",
+    "settingsManualTitle": "Install from your browser",
+    "settingsManualDesc": "Open your browser menu and choose «Install app» or «Add to Home Screen» (requires HTTPS outside localhost).",
+    "settingsUnsupportedTitle": "Direct install unavailable",
+    "settingsUnsupportedDesc": "This desktop browser doesn't support installing web apps; try Chrome or Edge."
   }
 }

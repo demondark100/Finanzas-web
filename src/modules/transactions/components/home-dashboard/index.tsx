@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import type { Dictionary, Locale } from "@/i18n";
 import { DueAlertBanner } from "@/modules/notifications";
+import { InstallPromptCard } from "@/modules/pwa";
 import type { BalanceSummary, TransactionItem } from "../../types";
 import { BalanceCard } from "../balance-card";
 import { HomeHeader } from "../home-header";
@@ -19,6 +20,7 @@ interface HomeDashboardProps {
   locale: Locale;
   labels: Dictionary["home"];
   notifLabels?: Dictionary["notifications"];
+  pwaLabels?: Dictionary["pwa"];
 }
 
 export function HomeDashboard({
@@ -29,6 +31,7 @@ export function HomeDashboard({
   locale,
   labels,
   notifLabels,
+  pwaLabels,
 }: HomeDashboardProps) {
   const [hideAmounts, setHideAmounts] = useState(false);
 
@@ -55,6 +58,7 @@ export function HomeDashboard({
       />
 
       {notifLabels && <DueAlertBanner labels={notifLabels} />}
+      {pwaLabels && <InstallPromptCard labels={pwaLabels} />}
 
       <BalanceCard
         summary={summary}

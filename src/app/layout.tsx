@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/lib/theme";
+import { PwaInstallProvider } from "@/modules/pwa";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
     title: "Finanzas",
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/icon-192.png",
   },
 };
 
@@ -31,7 +35,9 @@ export default function RootLayout({
   return (
     <html lang="es" data-theme="light" suppressHydrationWarning>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PwaInstallProvider>{children}</PwaInstallProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

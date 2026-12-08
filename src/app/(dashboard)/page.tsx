@@ -31,6 +31,7 @@ export default async function HomePage() {
         locale={locale}
         labels={dict.home}
         notifLabels={dict.notifications}
+        pwaLabels={dict.pwa}
       />
     </main>
   );
